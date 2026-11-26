@@ -14,6 +14,74 @@ import type { Announcement } from '@/types/database';
 
 export const revalidate = 60;
 
+/* ───────────── شعر شطرنجی روز ───────────── */
+
+type Poem = {
+  poet: string;
+  source?: string;
+  lines: [string, string];
+};
+
+const CHESS_POEMS: Poem[] = [
+  {
+    poet: 'عطار نیشابوری',
+    source: 'برگرفته از الهی‌نامه',
+    lines: [
+      'چنین گفت این جهان پُر غم و رنج',
+      'به عینه آیدم چون نطعِ شطرنج',
+    ],
+  },
+  {
+    poet: 'محتشم کاشانی',
+    lines: [
+      'با تو آن روز که شطرنج محبت چیدم',
+      'ماتی خود ز تو در بازی اول دیدم',
+    ],
+  },
+  {
+    poet: 'عطار نیشابوری',
+    lines: [
+      'چون بر بساط دلبری شطرنج عشقم می‌بری',
+      'گشتم ز جان و دل بری ای یار عیار آمده',
+    ],
+  },
+  {
+    poet: 'حافظ شیرازی',
+    lines: [
+      'تا چه بازی رخ نماید بیدقی خواهیم راند',
+      'عرصهٔ شطرنج رندان را مجال شاه نیست',
+    ],
+  },
+  {
+    poet: 'مولوی',
+    lines: [
+      'چند روز است که شطرنج عجب می‌بازی',
+      'دانهٔ بوالعجب و دام عجب می‌سازی',
+    ],
+  },
+  {
+    poet: 'مولوی',
+    lines: [
+      'گه بگوید که حذر کن شه شطرنج منم',
+      'بیدقی گر ببری من برم از تو فرسی',
+    ],
+  },
+];
+
+function getDailyPoem(): Poem {
+  // تاریخ امروز به وقت تهران (YYYY-MM-DD)
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Tehran',
+  }).format(new Date());
+
+  const [y, m, d] = today.split('-').map(Number);
+  const dayNumber = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
+
+  return CHESS_POEMS[dayNumber % CHESS_POEMS.length];
+}
+
+/* ───────────── دریافت داده‌ها ───────────── */
+
 async function getLatestNews() {
   try {
     const supabase = createServerClient();
@@ -58,6 +126,8 @@ export default async function HomePage() {
     getLatestNews(),
     getActiveAnnouncements(),
   ]);
+
+  const poem = getDailyPoem();
 
   return (
     <main
@@ -231,12 +301,12 @@ export default async function HomePage() {
             )}
           </div>
 
-          {/* شعر عطار نیشابوری */}
+          {/* شعر شطرنجی روز */}
           <aside className="quote-card relative flex min-h-[350px] flex-col justify-between overflow-hidden rounded-3xl border border-[#edc66f]/20 bg-gradient-to-br from-[#102b4b] via-[#0b2342] to-[#071a32] p-7 text-white shadow-xl lg:col-span-1">
             <div className="relative">
               <div className="mb-4 flex items-center gap-2 text-xs font-bold text-[#edc66f]">
                 <BookOpen className="h-4 w-4" />
-                گنجینه ادب نیشابور
+                شعر شطرنجی امروز
               </div>
 
               <span className="block text-4xl font-black leading-none text-[#edc66f]">
@@ -244,9 +314,9 @@ export default async function HomePage() {
               </span>
 
               <blockquote className="mt-2 text-base font-bold leading-9 sm:text-lg">
-                چنین گفت این جهان پُر غم و رنج
+                {poem.lines[0]}
                 <br />
-                به عینه آیدم چون نطعِ شطرنج
+                {poem.lines[1]}
               </blockquote>
 
               <div className="mt-5 h-1 w-12 rounded-full bg-[#edc66f]" />
@@ -254,12 +324,14 @@ export default async function HomePage() {
 
             <div className="relative mt-8 border-t border-white/10 pt-4">
               <p className="text-sm font-extrabold text-white">
-                عطار نیشابوری
+                {poem.poet}
               </p>
 
-              <p className="mt-1 text-xs leading-6 text-slate-300">
-                برگرفته از الهی‌نامه
-              </p>
+              {poem.source && (
+                <p className="mt-1 text-xs leading-6 text-slate-300">
+                  {poem.source}
+                </p>
+              )}
             </div>
           </aside>
         </div>
