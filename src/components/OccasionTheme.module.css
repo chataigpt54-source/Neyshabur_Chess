@@ -1,0 +1,33 @@
+.banner { display:flex; align-items:center; justify-content:center; gap:20px; padding:14px 16px; text-align:center; color:#fff; border-bottom:3px solid var(--accent); }
+.mark { width:36px; height:36px; flex-shrink:0; color:var(--accent); }
+.title { font-size:1.15rem; font-weight:800; }
+.text { font-size:.8rem; opacity:.88; margin-top:2px; }
+.sky { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:40; }
+.drop { position:absolute; top:-30px; height:auto; aspect-ratio:1; opacity:.55; animation:fall linear infinite; filter:drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+@keyframes fall { to { transform:translate3d(40px,110vh,0) rotate(300deg); } }
+@media (max-width:640px) { .mark { width:26px; height:26px; } .banner { gap:10px; } .drop:nth-child(2n) { display:none; } }
+@media (prefers-reduced-motion:reduce) { .sky { display:none; } }
+
+/* صحنه‌های عکس‌دار */
+.stage { position:relative; display:flex; align-items:center; justify-content:center; gap:4vw; padding:24px 16px 0; color:#fff; overflow:hidden; border-bottom:3px solid var(--accent); }
+.words { text-align:center; max-width:420px; align-self:center; padding-bottom:24px; }
+.stage .title { font-size:clamp(1.5rem,3.5vw,2.6rem); line-height:1.5; }
+.stage .text { font-size:clamp(.85rem,1.4vw,1.05rem); }
+.object { position:relative; align-self:flex-end; margin-bottom:14px; }
+.object::before { content:''; position:absolute; inset:auto 2% -8px; height:24px; border-radius:50%; background:rgba(0,0,0,.45); filter:blur(10px); }
+.object img { position:relative; display:block; width:auto; max-width:100%; height:clamp(200px,32vw,380px); object-fit:contain; }
+.newyear { background:linear-gradient(to top,#e9eef5 0 34px,transparent 90px),radial-gradient(circle at 70% 30%,#2b4a7a,#0a1630 70%); }
+.nowruz { background:radial-gradient(circle at 50% 30%,#2f8a6c,#0b3d31 75%); }
+.nowruz .object img { height:auto; width:min(640px,92vw); }
+.disability { background:radial-gradient(circle at 30% 20%,#f4f8fb,#b9d3e6); color:#0a2a44; }
+.khayyam { display:block; padding:0; }
+.khayyam .object { margin:0; }
+.khayyam .object::before { display:none; }
+.khayyam .object img { width:100%; height:auto; aspect-ratio:16/9; max-height:560px; object-fit:cover; }
+.khayyam .words { position:absolute; z-index:1; left:0; bottom:0; margin:0; padding:40px 24px 16px; max-width:560px; background:radial-gradient(ellipse at bottom left,rgba(6,16,40,.9),transparent 75%); }
+.santa { position:absolute; top:14%; left:0; width:clamp(260px,34vw,520px); filter:drop-shadow(0 10px 8px rgba(0,0,0,.35)); animation:fly 18s linear infinite; }
+@keyframes fly { from { transform:translate(100vw,20px); } 50% { transform:translate(35vw,-30px); } to { transform:translate(-110%,10px); } }
+@media (max-width:760px) { .stage:not(.khayyam) { flex-direction:column; gap:8px; } .words { padding-bottom:0; } .object { align-self:center; } .khayyam .words { position:static; max-width:none; padding:12px; background:none; } }
+.stage.newyear { padding-top:clamp(100px,12vw,180px); }
+.santa { top:88px; }
+@media (max-width:760px) { .santa { top:165px; } }
