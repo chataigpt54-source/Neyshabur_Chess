@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import OccasionTheme from '@/components/OccasionTheme';
 import { createServerClient } from '@/lib/supabase';
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default async function RootLayout({
     <html lang="fa" dir="rtl">
       <body className="font-vazir antialiased flex flex-col min-h-screen">
         <Header logoUrl={logoUrl} />
+        <OccasionTheme />
         <main className="flex-1">{children}</main>
         <Footer />
       </body>
